@@ -11,6 +11,9 @@ const MAX_HISTORY_TEXT = 400;
 // 교회 와이파이는 여러 사람이 한 IP를 쓰므로 넉넉하게 둔다.
 const WRONG_CODE_PER_IP = 50;
 
+// 0이거나 값이 없으면 1인당 하루 질문 횟수를 제한하지 않는다.
+const dailyLimitOf = (env) => Number(env.DAILY_PER_PERSON) || 0;
+
 const json = (data, status = 200, headers = {}) =>
   Response.json(data, { status, headers: { "cache-control": "no-store", ...headers } });
 
@@ -39,7 +42,8 @@ async function enter(request, env, counter) {
     await counter.take(ip, WRONG_CODE_PER_IP);
     return json({ error: "입장 코드가 맞지 않아요. 교회에서 받은 코드를 다시 확인해 주세요." }, 401);
   }
-  const remaining = Number(env.DAILY_PER_PERSON);
+  const dailyLimit = dailyLimitOf(env);
+  const remaining = dailyLimit > 0 ? dailyLimit : null;
   return json({ remaining }, 200, { "set-cookie": await createCookie(env) });
 }
 
@@ -48,16 +52,20 @@ async function chat(request, env, ctx, counter, person) {
   const messages = cleanMessages(body?.messages);
   if (!messages) return json({ error: `질문은 ${MAX_QUESTION}자까지 보낼 수 있어요.` }, 400);
 
-  const remaining = await counter.take(person, Number(env.DAILY_PER_PERSON));
-  if (remaining < 0) {
-    return json({ error: "오늘 질문을 모두 썼어요. 내일 오전 9시부터 다시 쓸 수 있어요.", remaining: 0 }, 429);
+  const dailyLimit = dailyLimitOf(env);
+  let remaining = null;
+  if (dailyLimit > 0) {
+    remaining = await counter.take(person, dailyLimit);
+    if (remaining < 0) {
+      return json({ error: "오늘 질문을 모두 썼어요. 내일 오전 9시부터 다시 쓸 수 있어요.", remaining: 0 }, 429);
+    }
   }
 
   const answer = await firstWorking([{ role: "system", content: SYSTEM_PROMPT }, ...messages], env, counter);
   if (!answer) {
-    await counter.giveBack(person);
+    if (dailyLimit > 0) await counter.giveBack(person);
     return json(
-      { error: "지금은 쓸 수 있는 무료 AI가 없어요. 잠시 뒤에 다시 보내 주세요.", remaining: remaining + 1 },
+      { error: "지금은 쓸 수 있는 무료 AI가 없어요. 잠시 뒤에 다시 보내 주세요.", remaining: remaining === null ? null : remaining + 1 },
       503,
     );
   }
@@ -76,14 +84,13 @@ async function chat(request, env, ctx, counter, person) {
     }
   };
   ctx.waitUntil(send());
-  return new Response(readable, {
-    headers: {
-      "content-type": "text/plain; charset=utf-8",
-      "cache-control": "no-store",
-      "x-remaining": String(remaining),
-      "x-ai-name": answer.provider.name,
-    },
-  });
+  const headers = {
+    "content-type": "text/plain; charset=utf-8",
+    "cache-control": "no-store",
+    "x-ai-name": answer.provider.name,
+  };
+  if (remaining !== null) headers["x-remaining"] = String(remaining);
+  return new Response(readable, { headers });
 }
 
 export default {
@@ -101,7 +108,8 @@ export default {
     const person = `person:${id}`;
 
     if (route === "GET /api/me") {
-      return json({ remaining: await counter.remaining(person, Number(env.DAILY_PER_PERSON)) });
+      const dailyLimit = dailyLimitOf(env);
+      return json({ remaining: dailyLimit > 0 ? await counter.remaining(person, dailyLimit) : null });
     }
     if (route === "POST /api/chat") return chat(request, env, ctx, counter, person);
     return json({ error: "없는 주소예요." }, 404);

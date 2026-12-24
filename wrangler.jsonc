@@ -14,8 +14,8 @@
   },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Counter"] }],
   "vars": {
-    // 한 사람이 하루에 물어볼 수 있는 횟수
-    "DAILY_PER_PERSON": "10"
+    // 한 사람이 하루에 물어볼 수 있는 횟수. 0이면 제한 없음.
+    "DAILY_PER_PERSON": "0"
   }
   // 입장 코드와 AI 키 같은 비밀값은 여기 적지 말고 Cloudflare 화면에서 넣는다.
 }

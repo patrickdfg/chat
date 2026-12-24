@@ -4,6 +4,11 @@ let messages = [];
 let running = null;
 
 function showRemaining(count) {
+  // 횟수 제한이 없으면 남은 횟수 안내를 지우고 109 안내만 남긴다.
+  if (count === null || count === undefined || count === "") {
+    $("remaining").textContent = "";
+    return;
+  }
   $("remaining").textContent = `오늘 ${count}번 더 물어볼 수 있어요.`;
 }
 
