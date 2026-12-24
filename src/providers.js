@@ -68,5 +68,7 @@ export const VISION_PROVIDERS = [
     name: "Cloudflare Gemma 4",
     model: "@cf/google/gemma-4-26b-a4b-it",
     dailyLimit: 150,
+    // 사진은 읽는 시간이 걸려 첫 글자까지 30초를 기다린다.
+    firstWordTimeout: 30000,
   },
 ];

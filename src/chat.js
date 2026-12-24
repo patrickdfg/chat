@@ -73,7 +73,7 @@ export async function firstWorking(messages, env, counter, providers = PROVIDERS
         timer = setTimeout(() => {
           abort.abort();
           reject(new Error("시간 초과"));
-        }, FIRST_WORD_TIMEOUT);
+        }, provider.firstWordTimeout ?? FIRST_WORD_TIMEOUT);
       });
       const start = async () => {
         const parts = readText(await openStream(provider, messages, env, abort.signal));
