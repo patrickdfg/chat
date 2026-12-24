@@ -26,8 +26,8 @@
     <button class="primary">입장하기</button>
   </form>
   <ul class="notes">
-    <li>질문은 외부 AI 회사로 전송됩니다. 이름, 전화번호, 다른 사람의 사정은 적지 마세요.</li>
-    <li>대화 내용은 이 사이트에 저장하지 않습니다. 창을 닫으면 사라집니다.</li>
+    <li>질문과 첨부한 사진·문서는 외부 AI 회사로 전송됩니다. 이름, 전화번호, 다른 사람의 사정은 적지 마세요.</li>
+    <li>대화 내용과 첨부 파일은 이 사이트에 저장하지 않습니다. 창을 닫으면 사라집니다.</li>
     <li>AI는 틀릴 수 있습니다. 신앙 문제는 교역자에게 확인하세요.</li>
   </ul>
 </main>
@@ -52,7 +52,16 @@
 
   <footer>
     <p id="status" class="error" role="alert"></p>
+    <div id="attachments" class="attachments" hidden></div>
     <form id="ask">
+      <div class="plus-wrap">
+        <button id="plus" type="button" class="round" aria-label="사진·문서 첨부, 그림 만들기" aria-haspopup="menu" aria-expanded="false" aria-controls="plus-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div id="plus-menu" class="menu" role="menu" hidden>
+          <button type="button" role="menuitem" id="pick-file">사진·문서 첨부</button>
+          <button type="button" role="menuitem" id="pick-image">그림 만들기</button>
+        </div>
+      </div>
+      <input id="files" type="file" accept="image/*,.txt,.md,.csv,.json,.pdf,.xlsx,.docx,.pptx,.hwpx,.hwp" multiple hidden>
       <label for="question" class="sr-only">질문</label>
       <textarea id="question" rows="1" maxlength="1000" placeholder="무엇이든 물어보세요" required></textarea>
       <button id="send" class="primary" aria-label="보내기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>

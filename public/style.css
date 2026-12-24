@@ -127,7 +127,86 @@ footer { padding-block: .75rem max(.75rem, env(safe-area-inset-bottom)); }
 #send { flex: none; display: grid; place-items: center; width: 2.75rem; min-height: 2.75rem; padding: 0; border-radius: 50%; }
 #question:placeholder-shown + #send { background: var(--line); color: var(--soft); }
 #status:not(:empty) { margin-bottom: .5rem; }
+.plus-wrap { position: relative; flex: none; }
+.round {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+}
+#plus:hover { background: var(--bubble); }
+#plus[aria-expanded="true"] { background: var(--bubble); }
+.menu {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + .5rem);
+  z-index: 5;
+  display: grid;
+  gap: .2rem;
+  min-width: 11.5rem;
+  padding: .4rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgb(23 23 23 / .12);
+}
+.menu button {
+  min-height: 2.75rem;
+  padding: 0 .9rem;
+  border: 0;
+  border-radius: .75rem;
+  background: none;
+  font-size: 1rem;
+  text-align: left;
+  white-space: nowrap;
+}
+.menu button:hover { background: var(--bubble); }
+.attachments { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .5rem; }
+.chip {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 2.75rem;
+  max-width: 100%;
+  padding: 0 .25rem 0 .75rem;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: var(--surface);
+  font-size: 1rem;
+}
+.chip img { flex: none; width: 2.25rem; height: 2.25rem; border-radius: .5rem; object-fit: cover; }
+.chip .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chip button {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  font-size: 1.375rem;
+  line-height: 1;
+}
+.chip button:hover { background: var(--bubble); }
+.chip.mode { border-style: dashed; }
+.message img.generated { display: block; max-width: min(100%, 28rem); margin-top: .5rem; border-radius: 1rem; }
+.message a.save {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: .4rem;
+  padding: 0 1rem;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  font-size: 1rem;
+  text-decoration: none;
+}
+.message a.save:hover { background: var(--bubble); }
 .foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1rem; margin-top: .5rem; color: var(--soft); font-size: .9375rem; text-align: center; }
+.foot #remaining:empty { display: none; }
 
 /* 넓은 화면에서 대화를 시작하기 전에는 입력창을 가운데 둔다. */
 @media (min-width: 48rem) {

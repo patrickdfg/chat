@@ -11,13 +11,14 @@
 ## 구조
 
 - `src/index.js` 서버 시작점. 입장, 상태 확인, 대화 주소
-- `src/providers.js` AI 회사 목록과 순서, 하루 한도
+- `src/providers.js` AI 회사 목록과 순서, 하루 한도 (사진용 `VISION_PROVIDERS` 포함)
 - `src/chat.js` 다음 AI로 자동 전환, 답변 흘려보내기
 - `src/prompt.js` 챗봇 말투와 안전 규칙
 - `src/session.js` 입장 코드 확인과 쿠키
 - `src/counter.js` 하루 횟수 세기
 - `public/` 화면. 빌드 도구 없이 HTML, CSS, JS만 쓴다.
-- `test/` 자동 전환 시험
+- `public/vendor/` PDF·압축 파일 읽기 라이브러리(pdf.js, fflate). 직접 고치지 않는다.
+- `test/` 자동 전환·첨부·그림 생성 시험
 
 ## 꼭 지킬 것
 

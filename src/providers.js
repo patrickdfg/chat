@@ -60,3 +60,13 @@ export const PROVIDERS = [
     dailyLimit: 1000,
   },
 ];
+
+// 사진이 붙은 질문에 답할 수 있는 무료 AI. Cloudflare 한도는 글자 질문과 같이 쓴다.
+export const VISION_PROVIDERS = [
+  {
+    id: "cloudflare",
+    name: "Cloudflare Gemma 4",
+    model: "@cf/google/gemma-4-26b-a4b-it",
+    dailyLimit: 150,
+  },
+];
