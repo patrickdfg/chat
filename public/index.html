@@ -1,0 +1,66 @@
+<!-- 챗봇 화면. 입장 화면과 대화 화면이 한 장에 들어 있다. -->
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>교회 AI 도우미</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" type="module"></script>
+</head>
+<body>
+
+<main id="enter" class="enter" hidden>
+  <img src="/icon.svg" alt="" width="56" height="56">
+  <h1>교회 AI 도우미</h1>
+  <p>궁금한 것을 편하게 물어보세요.</p>
+  <form id="enter-form">
+    <label for="code">입장 코드</label>
+    <input id="code" name="code" type="text" autocomplete="off" autocapitalize="off" required aria-describedby="enter-error">
+    <p id="enter-error" class="error" role="alert"></p>
+    <label class="check"><input type="checkbox" required> <span>아래 내용을 읽었고, 미성년자라면 보호자 허락을 받았어요.</span></label>
+    <button class="primary">입장하기</button>
+  </form>
+  <ul class="notes">
+    <li>질문은 외부 AI 회사로 전송됩니다. 이름, 전화번호, 다른 사람의 사정은 적지 마세요.</li>
+    <li>대화 내용은 이 사이트에 저장하지 않습니다. 창을 닫으면 사라집니다.</li>
+    <li>AI는 틀릴 수 있습니다. 신앙 문제는 교역자에게 확인하세요.</li>
+  </ul>
+</main>
+
+<div id="room" class="room" hidden>
+  <header>
+    <h1>교회 AI 도우미</h1>
+    <button id="reset" type="button">새 대화</button>
+  </header>
+
+  <main id="log" tabindex="-1">
+    <section id="welcome" class="welcome">
+      <h2>무엇이 궁금하세요?</h2>
+      <div class="starters">
+        <button type="button">감사 편지를 쓰고 싶어요. 도와주세요.</button>
+        <button type="button">스마트폰 글씨를 크게 하는 방법을 알려 주세요.</button>
+        <button type="button">아이와 집에서 할 수 있는 놀이를 추천해 주세요.</button>
+      </div>
+    </section>
+    <div id="messages"></div>
+  </main>
+
+  <footer>
+    <p id="status" class="error" role="alert"></p>
+    <form id="ask">
+      <label for="question" class="sr-only">질문</label>
+      <textarea id="question" rows="1" maxlength="1000" placeholder="질문을 적어 주세요" required></textarea>
+      <button id="send" class="primary">보내기</button>
+    </form>
+    <p class="foot"><span id="remaining"></span> <span>힘들고 위급할 때는 <a href="tel:109">109</a>로 전화하세요.</span></p>
+  </footer>
+  <p id="announce" class="sr-only" aria-live="polite"></p>
+</div>
+
+</body>
+</html>

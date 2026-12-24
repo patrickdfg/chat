@@ -1,0 +1,21 @@
+// Cloudflare 배포 설정
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "church-chatbot",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./public/",
+    "run_worker_first": ["/api/*"]
+  },
+  "ai": { "binding": "AI" },
+  "durable_objects": {
+    "bindings": [{ "name": "COUNTER", "class_name": "Counter" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Counter"] }],
+  "vars": {
+    // 한 사람이 하루에 물어볼 수 있는 횟수
+    "DAILY_PER_PERSON": "10"
+  }
+  // 입장 코드와 AI 키 같은 비밀값은 여기 적지 말고 Cloudflare 화면에서 넣는다.
+}

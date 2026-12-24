@@ -1,0 +1,6 @@
+# 내 컴퓨터에서 시험할 때 쓰는 값. 이 파일을 .dev.vars 로 복사해서 채운다.
+ACCESS_CODE=
+SESSION_SECRET=
+GROQ_API_KEY=
+ZAI_API_KEY=
+MISTRAL_API_KEY=
