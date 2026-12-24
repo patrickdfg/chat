@@ -35,16 +35,16 @@
 <div id="room" class="room" hidden>
   <header>
     <h1>교회 AI 도우미</h1>
-    <button id="reset" type="button">새 대화</button>
+    <button id="reset" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-6M18 3.5l2.5 2.5L13 13.5 9.5 14.5l1-3.5z"/></svg>새 대화</button>
   </header>
 
   <main id="log" tabindex="-1">
     <section id="welcome" class="welcome">
       <h2>무엇이 궁금하세요?</h2>
       <div class="starters">
-        <button type="button">감사 편지를 쓰고 싶어요. 도와주세요.</button>
-        <button type="button">스마트폰 글씨를 크게 하는 방법을 알려 주세요.</button>
-        <button type="button">아이와 집에서 할 수 있는 놀이를 추천해 주세요.</button>
+        <button type="button">감사 편지 쓰는 걸 도와주세요</button>
+        <button type="button">스마트폰 글씨를 크게 하려면?</button>
+        <button type="button">아이와 집에서 할 놀이 추천</button>
       </div>
     </section>
     <div id="messages"></div>
@@ -54,8 +54,8 @@
     <p id="status" class="error" role="alert"></p>
     <form id="ask">
       <label for="question" class="sr-only">질문</label>
-      <textarea id="question" rows="1" maxlength="1000" placeholder="질문을 적어 주세요" required></textarea>
-      <button id="send" class="primary">보내기</button>
+      <textarea id="question" rows="1" maxlength="1000" placeholder="무엇이든 물어보세요" required></textarea>
+      <button id="send" class="primary" aria-label="보내기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
     </form>
     <p class="foot"><span id="remaining"></span> <span>힘들고 위급할 때는 <a href="tel:109">109</a>로 전화하세요.</span></p>
   </footer>
